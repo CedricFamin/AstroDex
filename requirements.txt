@@ -1,0 +1,14 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.0.7
+Werkzeug==3.0.3
+
+# For image uploads
+Pillow==10.4.0
+
+# Optional, if you want dotenv config (recommended)
+python-dotenv==1.0.1
+
+# scrapping
+requests
+bs4

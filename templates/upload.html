@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Upload - Cosmodex{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4 text-center">Upload a New Object</h1>
+
+  <form method="post" enctype="multipart/form-data" class="card shadow p-4">
+
+    <!-- Object selector -->
+    <div class="mb-3">
+      <label for="objectSelect" class="form-label">Select Object</label>
+      <select class="form-select" id="objectSelect" name="object">
+        <option value="">-- Choose an object --</option>
+        <option value="m27">M27 - Dumbbell Nebula</option>
+        <option value="m31">M31 - Andromeda Galaxy</option>
+        <option value="m42">M42 - Orion Nebula</option>
+      </select>
+    </div>
+
+    <!-- Image upload -->
+    <div class="mb-3">
+      <label for="imageUpload" class="form-label">Upload Image</label>
+      <input class="form-control" type="file" id="imageUpload" name="image">
+    </div>
+
+    <!-- Date picker -->
+    <div class="mb-3">
+      <label for="dateObserved" class="form-label">Observation Date</label>
+      <input type="date" class="form-control" id="dateObserved" name="date">
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="4" placeholder="Write a short description..."></textarea>
+    </div>
+
+    <!-- Submit -->
+    <div class="text-center">
+      <button type="submit" class="btn btn-success">Upload</button>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="card shadow-lg p-4">
+    <!-- Object Title -->
+    <h1 class="card-title mb-4">
+      {{ object.id }} – {{ object.name }}
+    </h1>
+
+    <div class="row">
+      <!-- Left: Image -->
+      <div class="col-md-6">
+        {% if object.image_url %}
+          <img src="{{ object.image_url }}" alt="{{ object.name }}" class="img-fluid rounded shadow">
+        {% else %}
+          <img src="{{ url_for('static', filename='placeholder.jpg') }}" alt="{{ object.name }}" class="img-fluid rounded shadow">
+        {% endif %}
+      </div>
+
+      <!-- Right: Details -->
+      <div class="col-md-6">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            <strong>Constellation:</strong> {{ object.constellation }}
+          </li>
+          <li class="list-group-item">
+            <strong>Type:</strong> {{ object.type }}
+          </li>
+          <li class="list-group-item">
+            <strong>Magnitude:</strong> {{ object.magnitude }}
+          </li>
+          <li class="list-group-item">
+            <strong>Right Ascension:</strong> {{ object.ra }}
+          </li>
+          <li class="list-group-item">
+            <strong>Declination:</strong> {{ object.dec }}
+          </li>
+        </ul>
+        <div class="mt-3">
+          <p><strong>Notes:</strong></p>
+          <p>{{ object.notes }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
